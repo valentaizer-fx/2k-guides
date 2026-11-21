@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Ніша в X · 10% by 787</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* 10% by 787 Minimal · одна колонка 600px, чорний фон, один акцент (accent), один шрифт (Rubik).
+   Одна головна дія на екран, деталі розкриваються по одній. Токени: брендбук «10% by 787 Minimal». */
+:root{
+  --bg:#000000;
+  --surface:#0c0f12;
+  --surface-hi:#141a1f;
+  --line:rgba(235,242,248,.09);
+  --fg:#f1f5f8;
+  --muted:#8e9ba7;
+  --faint:#6b7782;
+  --accent:#8cc4ee;
+  --accent-tint:rgba(140,196,238,.12);
+  --accent-line:rgba(140,196,238,.55);
+  --on-light:#03070b;
+  --plus:#8fd3b0;
+  --minus:#f0b37e;
+  --font-sans:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --radius-tile:14px;
+  --radius-pill:999px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--font-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+img{max-width:100%}
+
+.wrap{max-width:600px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* шапка */
+.top{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{background:none;border:0;padding:0;font-weight:500;font-size:15px;letter-spacing:-.01em;cursor:pointer}
+.brand span{color:var(--accent)}
+.nav{display:flex;gap:20px}
+.nav button{background:none;border:0;padding:12px 0;color:var(--muted);font-size:15px;cursor:pointer;transition:color .2s}
+.nav button[aria-current="true"]{color:var(--fg)}
+
+/* типографіка */
+.eyebrow{font-size:13px;line-height:1.4;color:var(--muted)}
+.label{font-size:13px;line-height:1.4;color:var(--accent)}
+.muted{color:var(--muted)}
+.page-title{font-size:32px;line-height:1.1;letter-spacing:-.02em}
+.secttitle{font-size:22px;line-height:1.25;letter-spacing:-.01em}
+
+/* кнопки: одна головна на екран */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;border-radius:var(--radius-pill);border:0;font-weight:500;font-size:16px;line-height:1;cursor:pointer;white-space:nowrap;transition:opacity .2s,background .2s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--fg);color:var(--on-light)}
+.btn.ghost{background:none;color:var(--accent)}
+.btn.sec{background:var(--surface);color:var(--fg)}
+.btn.sm{height:44px;padding:0 20px;font-size:15px}
+.btn:disabled{opacity:.3;cursor:default;transform:none}
+
+/* інтро */
+.hero{display:flex;flex-direction:column;padding:48px 0 56px}
+.hero h1{font-size:clamp(42px,11.5vw,60px);line-height:1.03;letter-spacing:-.035em;margin-top:16px}
+.xletter{color:var(--bg);-webkit-text-stroke:.055em var(--fg);paint-order:stroke fill;padding-inline:.03em}
+.lead{font-size:17px;line-height:1.6;color:var(--muted);margin-top:20px;max-width:34em}
+.cta{display:flex;flex-direction:column;gap:4px;margin-top:32px}
+.cta .btn{width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.stats p{font-size:13px;color:var(--muted)}
+.stats b{display:block;font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums}
+.checked{font-size:13px;color:var(--faint);margin-top:16px}
+.checked b{font-weight:400;color:var(--muted)}
+
+/* тест */
+#quiz{padding-top:8px}
+.bar{height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .45s var(--ease)}
+#qinner{padding-top:24px;will-change:opacity,transform}
+.qnum{font-size:13px;line-height:1.4;color:var(--muted)}
+.qtitle{font-size:26px;line-height:1.2;letter-spacing:-.02em;margin-top:8px}
+.qhint{font-size:14px;line-height:20px;min-height:20px;color:var(--accent);margin-top:8px}
+.opts{display:grid;gap:8px;margin-top:20px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:16px;border-radius:var(--radius-tile);border:1px solid transparent;background:var(--surface);text-align:left;font-size:16px;line-height:1.35;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.opt:active{transform:scale(.99)}
+.opt small{display:block;font-size:13px;line-height:1.35;color:var(--muted);margin-top:2px}
+.opt::after{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--faint);transition:background-color .2s,border-color .2s}
+.opt[aria-pressed="true"]{background:var(--accent-tint);border-color:var(--accent-line)}
+.opt[aria-pressed="true"]::after{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3l2.2 2.2 4.6-4.9' fill='none' stroke='%2303070b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.note{font-size:13px;line-height:1.5;color:var(--faint);margin-top:20px}
+.qnav{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 72%,rgba(0,0,0,0))}
+.qnav .back{background:none;border:0;padding:12px 4px;color:var(--muted);font-size:16px;cursor:pointer}
+.qnav .back:disabled{opacity:0;pointer-events:none}
+.qnav .btn{min-width:152px}
+
+/* розкривні рядки: одна деталь за раз */
+.list{border-top:1px solid var(--line)}
+.fold{border-bottom:1px solid var(--line)}
+.fold-open{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:16px 0;background:none;border:0;text-align:left;cursor:pointer}
+.fold-t{flex:1;min-width:0}
+.fold-t b{display:block;font-weight:500;font-size:16px;line-height:1.35}
+.fold-t small{display:block;font-size:13px;line-height:1.35;color:var(--muted);margin-top:2px}
+.fold-meta{flex:none;font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chev{flex:none;position:relative;width:16px;height:16px;transition:transform .3s var(--ease)}
+.chev::before{content:"";position:absolute;left:4px;top:2px;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg)}
+.fold.open>.fold-open .chev{transform:rotate(180deg)}
+.fold-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.fold.open>.fold-body{grid-template-rows:1fr}
+.fold.instant>.fold-body,.fold.instant>.fold-open .chev{transition:none}
+.fold-inner{min-height:0;overflow:hidden}
+.fold-pad{display:flex;flex-direction:column;gap:16px;padding:0 0 24px;opacity:0;transition:opacity .25s ease}
+.fold.open>.fold-body .fold-pad{opacity:1;transition-delay:.05s}
+/* вкладені рядки тихіші */
+.fold-pad .list{border-top:0}
+.fold-pad .list>.fold:last-child{border-bottom:0}
+.fold-pad .fold-open{min-height:52px;padding:12px 0}
+.fold-pad .fold-t b{font-size:15px}
+.list.big .fold-open{min-height:72px}
+.list.big>.fold>.fold-open .fold-t b{font-size:18px;letter-spacing:-.01em}
+
+/* вміст ніші */
+.why{font-size:16px;line-height:1.6}
+.fold-pad .why{font-size:15px}
+.txt{font-size:15px;line-height:1.6}
+.hint{font-size:13px;line-height:1.45;color:var(--muted)}
+.pm{display:grid;gap:16px}
+.pm .h{font-size:13px;color:var(--muted);margin-bottom:8px}
+ul.pts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.pts li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.5}
+ul.pts.plus li::before{content:"+";color:var(--plus)}
+ul.pts.minus li::before{content:"–";color:var(--minus)}
+
+/* акаунти */
+.accs{display:grid;gap:16px}
+.acc{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;transition:opacity .2s}
+.acc:active{opacity:.6}
+.acc b{font-weight:500;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.acc i{font-style:normal;font-size:13px;line-height:1.35;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px}
+.acc span{grid-column:1/-1;font-size:13px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.acc.big b{color:var(--muted)}
+.acclabel{font-size:13px;color:var(--faint);margin-top:8px}
+
+/* результат */
+.result-wrap{padding:24px 0 8px}
+.block+.block{margin-top:56px}
+.niche-title{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin-top:8px}
+.caution{font-size:14px;line-height:1.5;color:var(--minus);margin-top:12px}
+.block>.why{margin-top:16px}
+.block>.list{margin-top:20px}
+.alt{padding:24px 0 8px;border-top:1px solid var(--line)}
+.secttitle+.alt{margin-top:16px}
+.alt h3{font-size:19px;line-height:1.3;font-weight:500;margin-top:8px}
+.alt>.muted{font-size:15px;line-height:1.6;margin-top:8px}
+.alt>.list{margin-top:8px;border-top:0}
+.alt>.list>.fold{border-bottom:0}
+.alt>.list>.fold>.fold-open{min-height:48px}
+.alt>.list>.fold>.fold-open .fold-t b{font-size:15px;color:var(--accent)}
+.alt>.list>.fold>.fold-open .chev::before{border-color:var(--accent)}
+.again{display:flex;flex-direction:column;margin-top:40px}
+.again .btn{width:100%}
+
+/* каталог */
+.catalog-wrap{padding:24px 0 8px}
+.cat-head .page-title{margin-top:8px}
+.cat-head .muted{margin-top:12px;font-size:15px;line-height:1.6}
+.group{margin-top:40px}
+.fold-pad .group{margin-top:24px}
+.group-title{font-size:13px;color:var(--muted);margin-bottom:8px}
+.group.g-no .group-title{color:var(--minus)}
+.plan-list{margin-top:48px}
+
+/* прогрів і промт */
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:d}
+ol.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}
+ol.steps li:first-child{padding-top:4px}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{counter-increment:d;content:"День " counter(d);font-size:13px;line-height:23px;color:var(--accent)}
+.warn .h{font-size:13px;color:var(--minus);margin-bottom:4px}
+.warn .muted{font-size:14px;line-height:1.55}
+.pbox{display:flex;flex-direction:column;gap:12px}
+.pbox>.muted{font-size:14px;line-height:1.55}
+.prompt{font-size:14px;line-height:1.6;white-space:pre-wrap;background:var(--surface);border-radius:var(--radius-tile);padding:16px;max-height:340px;overflow:auto;overscroll-behavior:contain}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.toast{font-size:14px;color:var(--plus)}
+
+/* підвал */
+.foot{margin-top:64px;padding:24px 0 calc(32px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:var(--faint)}
+
+/* рух: тихо і коротко */
+#intro:not([hidden]),#quiz:not([hidden]),#result:not([hidden]),#catalogView:not([hidden]){animation:viewIn .4s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media (min-width:600px){
+  .opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta{flex-direction:row;gap:8px}
+  .cta .btn{width:auto}
+  .again{align-items:flex-start}
+  .again .btn{width:auto;min-width:220px}
+}
+@media (hover:hover){
+  .opt:hover{background:var(--surface-hi)}
+  .opt[aria-pressed="true"]:hover{background:var(--accent-tint)}
+  .nav button:hover{color:var(--fg)}
+  .fold-open:hover .fold-t b{color:var(--accent)}
+  .acc:hover b{color:var(--accent)}
+  .btn.primary:hover{opacity:.9}
+  .btn.ghost:hover,.btn.sec:hover{background:var(--surface-hi)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <button class="brand" id="brandBtn" type="button">10% <span>by</span> 787</button>
+    <nav class="nav" aria-label="Розділи">
+      <button type="button" id="navTest">Тест</button>
+      <button type="button" id="navCat">Усі ніші</button>
+    </nav>
+  </header>
+
+  <section id="intro" class="hero">
+    <p class="eyebrow">Тест ніші · X / Twitter</p>
+    <h1>Яка ніша в&nbsp;<span class="xletter">X</span> твоя</h1>
+    <p class="lead">8 коротких питань. На виході твоя ніша, ще дві запасні, живі акаунти, з яких брати приклад, план прогріву на 5 днів і промт для Claude.</p>
+    <div class="cta">
+      <button class="btn primary" type="button" id="startBtn">Пройти тест</button>
+      <button class="btn ghost" type="button" id="catBtn">Дивитись усі ніші</button>
+    </div>
+    <div class="stats"><p><b>8</b> питань</p><p><b>28</b> ніш</p><p><b id="accCount">190</b> акаунтів</p></div>
+    <p class="checked">перевірено <b>листопад 2026</b></p>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div id="qinner">
+      <p class="qnum" id="qnum"></p>
+      <h2 class="qtitle" id="qtitle"></h2>
+      <p class="qhint" id="qhint"></p>
+      <div class="opts" id="opts" role="group"></div>
+    </div>
+    <p class="note">Відповіді нікуди не зберігаються. Акаунти відкриваються в X у новій вкладці.</p>
+    <div class="qnav">
+      <button class="back" type="button" id="backBtn">Назад</button>
+      <button class="btn primary" type="button" id="nextBtn">Далі</button>
+    </div>
+  </section>
+
+  <section id="result" class="result-wrap" hidden></section>
+  <section id="catalogView" class="catalog-wrap" hidden></section>
+
+  <footer class="foot">10% by 787 · Акаунти перевірені вручну в листопаді 2026: підписники, дата останнього поста, чи живий акаунт.</footer>
+</div>
+
+<script>
+const N = {"ai": {"g": "top", "name": "AI: інструменти, промти, сетапи", "tag": "Найсильніша ніша зараз", "why": "Практичні штуки про AI: тули, промти, сетапи, агенти. Тут найдорожча реклама, а корисний контент добре проходить монетизацію.", "plus": ["AI-продукти самі пишуть у директ з рекламою", "Інфоприводи щодня, нові моделі щотижня", "Claude бере на себе більшу частину роботи"], "minus": ["Висока конкуренція", "Треба постійно стежити за новинками"], "money": "монетизація X + реклама AI-продуктів (на акаунтах 10–50k це $150–500 за пост)", "format": "Пост-знахідка з хуком: «хтось злив сетап…», «цей репозиторій замінює…», розбір нового тулу за 5 кроків.", "acc": [["0xCodez", 53600, "AI insights from 2030"], ["0xMovez", 48800, "content creator, AI researcher, CEO beyond_xai"], ["Argona0x", 40700, "ai can do almost anything"], ["0xCodila", 35100, "AI researcher, software engineer"], ["Av1dlive", 30500, "write/read/build, founder agentic-stack"], ["Mr_Buzzoni", 29200, "second brain with Claude + Obsidian"], ["noisyb0y1", 29000, "AI researcher, turning ideas into tools"], ["hanakoxbt", 25400, "ai researcher"], ["0xwhrrari", 24800, "solo setups, ai researcher"], ["0x_kaize", 24600, "self-improvement and AI"], ["undefinedKi", 21000, "AI & tech researcher, data engineer"], ["starmexxx", 16600, "tracking AI income streams"], ["beamnxw", 16100, "hyperfixation on AI"], ["leopardracer", 14300, "insights before headlines"], ["gippp69", 12700, "ai workflows print money"], ["Sprytixl", 9069, "AI WRITER"], ["AiWithSania", 6522, "AI automation daily"], ["0xMortyx", 5133, "content creator, AI"], ["AnnatarXBT", 3776, "Claude skills, agents"], ["Beaver_0x", 3102, "Content creator, AI researcher, agentic builder"], ["hayatomaruu", 2812, "ai builds, repos, workflows, leaks"], ["kyr0stack", 1971, "ai enjoyer, developer"], ["ch3nweiii", 1918, "markets + ai"], ["damkina7", 918, "ai content creator"]], "big": [["AnatoliKopadze", 167000, "Adapt or die"], ["DeRonin_", 122300, "CEO of Arcane, virality for AI companies"]]}, "build": {"g": "top", "name": "AI-білд: ігри, сайти, продукти", "tag": "Унікальний контент", "why": "Збираєш із Claude ігри, сайти, ботів і маленькі продукти та показуєш процес і результат. Це 100% оригінальний контент, який X монетизує найохочіше.", "plus": ["Оригінальний контент без перезаливів", "Можна виростити свій продукт", "Аудиторія білдерів і інвесторів"], "minus": ["Треба реально щось будувати", "Потрібна платна підписка Claude", "Не кожна штука залітає"], "money": "монетизація X + реклама AI-тулів + власні продукти", "format": "Відео «зробив гру за вечір одним промтом», порівняння моделей на одному завданні, щоденник білду.", "acc": [["Saccc_c", 54800, "Little Prince game creator"], ["DannyLimanseta", 34800, "makes games with AI"], ["RyanSael", 12100, "3D, product design"], ["rybinfx", 9663, "systems artist, touchdesigner, webgl"], ["vib3coded", 6294, "everything vibe-coded"], ["HugoDuprez", 5200, "design, game dev, spritefusion"], ["ai_growth_avii", 331, "AI head at cogniq"], ["0xRhinoX", 304, "builds AI games"]], "big": []}, "fin": {"g": "top", "name": "Фінанси: історії про гроші й багатих", "tag": "Найшвидші перегляди", "why": "Історії про гроші й багатих: відоме імʼя плюс сума, рішення або втрата в першому рядку. Найпростіший старт з нуля.", "plus": ["Залітає навіть на нових акаунтах", "Тем нескінченно багато", "Добрий розгін перед переходом у AI"], "minus": ["Чужі відео гірше проходять монетизацію", "Рекламу продати складніше", "Потім важко змінити нішу"], "money": "монетизація X (краще з власними текстами) + розгін акаунта", "format": "«У 1998 він відмовився від $1 млрд. Ось що сталося далі» + фото, 5–7 коротких абзаців.", "acc": [["lumenxbt", 17100, "collect tomorrow before it trends"], ["guilleflorvs", 14400, "investing, distribution"], ["0xEronn", 11200, "AI researcher, content creator"], ["0xLupenn", 8213, "sharing what I learn"], ["Rossst_03", 7026, "randomness/probability"], ["limalemonnn", 6970, "famous names, fortunes, costly decisions"], ["darvinxq", 4395, "truth stranger than fiction"], ["Mary_0nx", 3881, "finance first principles"], ["lorenzofl0w", 2819, "fortunes, feuds, decisions"], ["Fenzoox", 2565, "stories about money, billionaires"], ["0x_Ito", 2199, "reading markets (Ito)"], ["Ruzveltxbt", 547, "decisions that create fortunes"]], "big": []}, "smart": {"g": "top", "name": "Смарт-фінанси і кванти", "tag": "Розумна дорога аудиторія", "why": "Як працюють ринки, кванти, AI-агенти для трейдингу. Лекції й пейпери, з яких Claude робить зрозумілі пости, графіки й анімації.", "plus": ["Дорога й платоспроможна аудиторія", "Мʼякий перехід в AI", "Мало якісних авторів"], "minus": ["Повільніший старт", "Треба розбиратись у ринках", "Перезалиті лекції не монетизуються"], "money": "монетизація X + реклама трейдинг- і AI-тулів", "format": "«Як квант-фонд заробив на…» з графіком, розбір стратегії простими словами, агент, що торгує сам.", "acc": [["RohOnChain", 86800, "AI agents + quant systems"], ["firesidealpha", 39900, "business/tech lecture clips"], ["quantymacro", 35900, "self-taught quant macro trader"], ["kyronis_talks", 29300, "AI tech, paid collabs"], ["savipww", 17200, ""], ["0xEronn", 11200, "AI researcher, content creator"], ["HeyShobhan", 11000, "AI tech money business"], ["Dan1ro0", 9438, ""], ["0xLupenn", 8213, "sharing what I learn"], ["vladuah", 4011, "building system for future"], ["0xOrionVega", 2230, "AI/markets/agents tester"]], "big": [["pyquantnews", 163800, "python quant finance"]]}, "growth": {"g": "top", "name": "Як рости в X", "tag": "Сам собі кейс", "why": "Розбираєш, чому залітають пости, які хуки працюють, і показуєш свій ріст із цифрами. Аудиторія сама хоче рости і купує тули й навчання.", "plus": ["Контент є щодня: чужі віральні пости", "Твій ріст і є доказ експертизи", "Звідси легко продавати свої курси"], "minus": ["Без власних цифр не віритимуть", "Багато «гуру» з порожніми порадами"], "money": "монетизація X + реклама тулів для креаторів + свої курси й консультації", "format": "«Цей пост набрав 2M. Ось 5 причин чому» + скрін; щотижневий звіт власного росту з цифрами.", "acc": [["ErnestoSOFTWARE", 71200, "apps $200k MRR, B2C scaling; viral Claude skill post 6.2k"], ["iamveektoria_", 37900, "helping creators grow with content+AI"], ["ryangrowthh", 11100, "marketing/growth, \"how X algorithm works\" 1.2k likes"], ["ducksays", 9441, "engineer, \"grok bot got me 1.5M impressions\" 4.8k likes"], ["alimdesigner_", 8038, "designer, monthly growth recaps (575K impr)"]], "big": []}, "politics": {"g": "money", "name": "Політика і економіка США", "tag": "Медіаресурс і вплив", "why": "Новини США з власною аналітикою, краще у вузькій підтемі: тарифи, ФРС, вибори. Величезна аудиторія і вага медіа.", "plus": ["Найбільша аудиторія в X", "Вплив, звʼязки, свої продукти"], "minus": ["Модерація і токсичні коментарі", "Треба постити часто і довго"], "money": "монетизація на обʼємі + реклама + вага медіа", "format": "Швидкий пост з цифрою і контекстом за 10 хвилин після новини, графік «що це означає для твоїх грошей».", "acc": [["electionsjoe", 32600, "elections & politics humor"], ["DPrello", 14200, "right-wing political commentary"], ["M_Dorgan", 5506, "Fox News investigations reporter"]], "big": [["MarioNawfal", 3900000, "largest show on X"]]}, "health": {"g": "money", "name": "Здоровʼя і довголіття", "tag": "Платоспроможна аудиторія", "why": "Тіло, сон, харчування, довголіття. Лекції лікарів і дослідження, перетворені на прості поради. Американці платять за це найбільше.", "plus": ["Дорога реклама: добавки, трекери, апки", "Вічнозелена тема"], "minus": ["Не можна давати медичних обіцянок", "Треба перевіряти факти"], "money": "монетизація X + реклама добавок, трекерів і апок", "format": "«Професор Стенфорда пояснив, чому…» + 5 пунктів; лістикл про кортизол, сон, білок.", "acc": [["Dr_Biohacker", 72400, "longevity science made simple"], ["CoachDanCole_", 21800, "health 40+"], ["YourBestSelfX", 17500, "men self-improvement"], ["MarkoSilva291", 1971, "fat loss, strength; \"Stanford professor\" hook 1.5k likes"]], "big": [["bryan_johnson", 2100000, "Don't Die (big)"], ["hubermanlab", 1900000, "Stanford neuroscience podcast (big)"], ["davidasinclair", 665500, "Harvard aging researcher (big)"], ["FitnessDadx", 222400, "clean eating, training (big)"]]}, "psych": {"g": "money", "name": "Психологія і стосунки", "tag": "Широка аудиторія", "why": "Психологія, стосунки, ADHD, самопокращення. Короткі уривки з подкастів і лістикли, які зберігають і пересилають.", "plus": ["Дуже широка аудиторія", "Пости зберігають і репостять"], "minus": ["Легко скотитись у банальність", "Перезаливи гірше монетизуються"], "money": "монетизація X + реклама апок і курсів", "format": "«Психологія каже: люди, які…» лістиком; ADHD-поради; уривок з подкасту з власним текстом.", "acc": [["HarmonyHaven_1", 74400, "mindfulness/philosophy quotes"], ["WayOfMenn", 66300, "men's self-improvement; posts 1.7-4.6k likes"], ["apaji_x", 7431, "ADHD/psych BREAKING format"], ["X_sun_ny", 6553, "ADHD tips; post 13.9k likes"], ["phillipcdugas1", 5185, "narcissistic relationships, author; post 1.4k likes"]], "big": [["jordanbpeterson", 6100000, "psychologist (big)"], ["DeepPsycho_HQ", 263600, "psychology insights"]]}, "prod": {"g": "money", "name": "Продуктивність і навчання", "tag": "Поєднується з AI", "why": "Як вчитись, фокусуватись, будувати «другий мозок» у Notion чи Obsidian, особливо разом з Claude.", "plus": ["Природно зʼєднується з AI-нішою", "Аудиторія любить тули й шаблони"], "minus": ["Багато банального контенту", "Треба свій кут подачі"], "money": "монетизація X + реклама апок і тулів + шаблони", "format": "«Як я вчусь з Claude: мій сетап», шаблон Obsidian, система дня одним скріном.", "acc": [["stijnnoorman", 74600, "writing, business, self-improvement"], ["HussainIbarra", 29400, "condensing ideas, one-person business"]], "big": [["fortelabs", 159400, "second brain (big)"]]}, "startup": {"g": "money", "name": "Підприємництво і стартапи", "tag": "Легко продати рекламу", "why": "Історії засновників, YC, «як він зробив $1M на маленькій апці». Близько до фінансів, але аудиторія — білдери.", "plus": ["Реклама SaaS і нетворк", "Поєднується з AI і продуктами"], "minus": ["Треба розумітись у бізнесі", "Аудиторія вибаглива"], "money": "монетизація X + реклама SaaS + звʼязки", "format": "Розбір: «апка на $200k MRR, яку зробила одна людина» з цифрами й скрінами.", "acc": [["suraj_sharma14", 28600, "builders into AI, startups"], ["MaxHirsch13", 8364, "builds mobile apps"], ["kseniam0s", 7953, "venture ops, b2b SaaS investing"]], "big": [["ycombinator", 1600000, "YC (big)"], ["levelsio", 991500, "indie hacker (big)"]]}, "realty": {"g": "money", "name": "Нерухомість", "tag": "Дорогі рекламодавці", "why": "Кейси з цифрами: купив за X, здає за Y, що відбувається зі ставками й цінами. Вузько, але дорого.", "plus": ["Дорогі рекламодавці в США"], "minus": ["Вузька ніша, у X її тримають переважно великі автори", "Треба знати американський ринок"], "money": "монетизація X + реклама сервісів нерухомості", "format": "«Будинок за $400k: ось реальні цифри оренди» з таблицею; графік ставок.", "acc": [["TripleNetTyler", 15700, "net lease real estate"], ["mortgagetruth", 8284, "mortgage commentary"]], "big": [["realEstateTrent", 393800, "real estate 20y"], ["GrahamStephan", 217700, "real estate investor YouTuber (big)"]]}, "marketing": {"g": "money", "name": "Маркетинг і growth", "tag": "B2B-бюджети", "why": "Кейси брендів, воронки, реклама, AI в маркетингу. Читають маркетологи й фаундери, а реклама B2B-сервісів одна з найдорожчих.", "plus": ["Дорогі рекламодавці: SaaS і тули", "Нетворк із брендами", "Поєднується з AI"], "minus": ["Треба розумітись у маркетингу", "Аудиторія не прощає банальщини"], "money": "монетизація X + реклама SaaS + консалтинг", "format": "«Чому ця реклама спрацювала» з розбором; «як бренд потрапив у відповіді ChatGPT».", "acc": [["shannholmberg", 38100, "AI marketing & growth frameworks"], ["coreyhainesco", 33800, "marketing ideas, marketing-skills.com"], ["wearetheselect", 14800, "Meta ads, $360M spend"], ["ViralOps_", 12100, "AI video ads"], ["TheoAGI", 5789, "AI creative, SEO/GEO experiments"], ["edwardeachday", 4861, "SEO for Microsoft/Time; \"brand in ChatGPT\" post 2.1k likes"], ["jonnyscales", 2208, "UGC for consumer apps"]], "big": [["randfish", 466400, "SparkToro CEO (big)"], ["KateBour", 150500, "customer research, messaging (big)"]]}, "money": {"g": "money", "name": "Особисті фінанси та інвестиції", "tag": "Гроші звичайних людей", "why": "Бюджет, інвестиції, ставки, «що робити з першими $10k». Вічнозелена тема з дорогою рекламою брокерів і фінтеху.", "plus": ["Дорога реклама: брокери, фінтех", "Інфоприводи щотижня", "Широка аудиторія"], "minus": ["Не можна давати інвестпорад", "Треба знати реалії США: 401k, IRA"], "money": "монетизація X + реклама брокерів і фінтеху + реф-лінки", "format": "«Якщо ти щороку максиш 401k з 25 років…» з графіком; пост про середній клас.", "acc": [["99Majik", 76600, "money motivation (\"how to never be broke\" 1.5k)"], ["lifemoneytalks", 17900, "money talk; post 7.2k likes"], ["fwrenzo1", 4150, "small acc; \"middle class\" post 22k likes"], ["YourDailyCentss", 1997, "daily finance news; 401k post 2k likes"]], "big": [["DaveRamsey", 1000000, "personal finance (big)"], ["RyanDetrick", 227600, "market strategist, charts (big)"], ["kevinxu", 210100, "CEO alpha_ai, public net worth, trades (big)"], ["MoneyQuotesX", 101200, "money quotes"]]}, "career": {"g": "money", "name": "Карʼєра і ринок праці", "tag": "Шерять друзям", "why": "Звільнення, які професії зʼїсть AI, зарплати, резюме. Люди пересилають це знайомим, а алгоритм найбільше любить пересилання.", "plus": ["Багато шерів і коментарів", "Новини щодня", "Легко звʼязати з AI"], "minus": ["Тема емоційна, коментарі токсичні", "Реклама середня"], "money": "монетизація X + реклама курсів, job-сервісів, резюме-тулів", "format": "«Компанія X звільнила 5000 людей і замінила їх AI», рейтинг професій, зарплати в цифрах.", "acc": [["LayoffAI", 61700, "layoffs tracker in real time; post 6.6k likes"], ["systemdesignone", 58600, "AI engineering & system design; salary posts 1.5k likes"], ["KaganTech", 45800, "20 years in tech + PhD, career tips (\"3 mistakes people make\")"]], "big": [["lennysan", 460200, "product, growth and career advice (big)"]]}, "science": {"g": "uniq", "name": "Наука і космос", "tag": "Унікальний контент", "why": "Фізика, космос, біологія простими словами і графіками від Claude. Інфоприводи щотижня, і це оригінал під монетизацію.", "plus": ["Оригінальний контент", "Широка цікава аудиторія"], "minus": ["Треба навчитись робити графіки й анімації з Claude"], "money": "монетизація X + реклама освітніх продуктів", "format": "«Webb щойно знайшов…» + зображення; складна ідея за 5 речень; анімація від Claude.", "acc": [["astrooalert", 65200, "astronomy news"], ["SciNatureNews", 23800, "science & nature news"], ["scitechgirl", 23700, "tech, astronomy, science explained"], ["dunoqft", 260, "tiny new acc: hard physics explained; Fermi paradox post 1.9k likes"]], "big": [["NASA", 92200000, "big"], ["SpaceX", 41900000, "big"], ["wonderofscience", 2400000, "science videos"], ["MAstronomers", 1500000, "science/history curiosity (big)"], ["ScienceExpand", 331200, "physics facts"], ["NightSkyToday", 135000, "astronomy & cosmology daily; JWST post 5k likes"]]}, "history": {"g": "uniq", "name": "Історія і «як світ працював»", "tag": "Сторітелінг без перезаливів", "why": "Імперії, старі винаходи, карти, «як світ працював». Сторітелінг як у фінансах, а картинки й карти робить AI.", "plus": ["Оригінальний контент", "Пости довго живуть"], "minus": ["Треба перевіряти факти", "Рекламу продати важче"], "money": "монетизація X", "format": "Карта + «чому кордон проходить саме тут»; історія винаходу в 6 абзацах.", "acc": [["theiaincameron", 144100, ""], ["bymortalhand", 16900, "poetry of architecture"], ["iosif_lazaridis", 16400, "Harvard ancient DNA researcher"]], "big": [["LandsknechtPike", 116500, "military history"]]}, "math": {"g": "uniq", "name": "Математика і ймовірності", "tag": "Унікальний контент", "why": "Ймовірності, казино, парадокси, наукові пейпери. Claude робить графіки й пояснення, і це оригінал під монетизацію.", "plus": ["Мало конкурентів", "Добрий розгін до переходу в AI"], "minus": ["Треба пояснювати складне просто"], "money": "монетизація X + розгін акаунта", "format": "«Чому казино завжди виграє: математика за 60 секунд» з графіком.", "acc": [["abakcus", 98800, "math & science curation"], ["johnennis", 19200, "math, AI"], ["0xEronn", 11200, "AI researcher, content creator"], ["0xLupenn", 8213, "sharing what I learn"]], "big": [["Quantian1", 102400, "trading/quant humor"]]}, "design": {"g": "uniq", "name": "Дизайн і AI-картинки", "tag": "Реклама від AI-тулів", "why": "AI-картинки й відео, дизайн, «той самий промт у 4 моделях». Генератори зображень і відео охоче платять за рекламу.", "plus": ["Візуальний контент добре летить", "Реклама від генераторів"], "minus": ["Нові моделі щотижня, треба встигати"], "money": "монетизація X + реклама генераторів картинок і відео", "format": "Порівняння одного промта в Midjourney, Nano Banana та інших; коротке AI-відео з промтом.", "acc": [["ArchiveExplorer", 13800, "archive/travel visuals"], ["Ciri_ai", 11800, "generative AI filmmaker, cinematic AI"], ["elayadesigns", 9086, "product designer; post 11.2k likes"], ["orly____", 3056, "Higgsfield creative partner; AI video post 5.6k likes"], ["jasondainter", 2022, "AI films; post 2.5k likes"]], "big": [["midjourney", 463000, "big"], ["0xInk_", 213100, "designer using AI, curator (big)"], ["CharlesPattson", 100800, "designer, founder"]]}, "nocode": {"g": "uniq", "name": "Код для нормисів", "tag": "Свій продукт", "why": "«Зробив апку за вечір без коду». Аудиторія — люди, які хочуть свій продукт і заробляти з AI.", "plus": ["Можна продавати свої продукти", "Близько до AI-ніші"], "minus": ["Треба реально щось робити"], "money": "монетизація X + реклама + власні продукти", "format": "«Як я зробив апку за вечір без жодного рядка коду» з відео процесу.", "acc": [["codewithimanshu", 69100, "money with AI, no-code"], ["claudeskills101", 61400, "how to use Claude"], ["PrajwalTomar_", 56800, "runs 5 businesses on AI"]], "big": [["levelsio", 991500, "indie hacker (big)"]]}, "aimemes": {"g": "uniq", "name": "AI-меми і змішаний AI-контент", "tag": "Легкий формат", "why": "AI-новини, меми і короткі вірусні пости з гумором. Швидкі перегляди без складного контенту.", "plus": ["Швидкі перегляди", "Легко робити щодня"], "minus": ["Треба відчувати гумор і тренди", "Рекламу продати складніше"], "money": "монетизація X + реклама AI-тулів", "format": "Мем на свіжу AI-новину; коротка реакція з відео.", "acc": [["kirillk_web3", 44000, "AI & Web3, tests AI agents"], ["k1rallik", 26200, "ai x tech x future"]], "big": []}, "robots": {"g": "uniq", "name": "Роботи і технології", "tag": "Відео летять самі", "why": "Гуманоїди, Tesla, SpaceX, нові гаджети. Видовищне відео і новини щотижня, поруч з AI, але конкуренція нижча.", "plus": ["Віральні відео з коробки", "Хайпова тема 2026", "Мʼякий перехід в AI"], "minus": ["Перезаливи гірше монетизуються", "Треба додавати свій коментар"], "money": "монетизація X + реклама тех-продуктів", "format": "Відео робота + «це не CGI. Ось що він уже вміє»; порівняння роботів.", "acc": [["lukas_m_ziegler", 66100, "robotics evangelist, farming robots post 1.7k likes"], ["Shred_0x", 5355, "AI hunter, robotics analyst; Optimus post 728 likes"], ["Vynqorxe", 1916, "AI video ads, robots"], ["FluxAson", 963, "small AI acc, Optimus post 490 likes"]], "big": [["farzyness", 403400, "Tesla/disruptive innovation analysis (big)"], ["herbertong", 109500, "Tesla experts interviews, TSLA news"]]}, "sport": {"g": "mass", "name": "Спорт і бійки", "tag": "Великі перегляди", "why": "UFC, футбол, NBA, F1. Перегляди величезні, але це здебільшого перезаливи.", "plus": ["Дуже великі охоплення"], "minus": ["Перезаливи погано монетизуються", "Мало підписок"], "money": "слабко: монетизація на обʼємі, кліпінг", "format": "Момент з матчу + швидкий коментар; пародійні «найгірші моменти».", "acc": [["HouseLowlights", 21500, "parody lowlights"], ["dxbestani", 6728, "F1/Arsenal fan"], ["ayroned", 6040, "NBA, works with Crooked Media"]], "big": [["NBA", 47000000, "big"], ["ufc", 12600000, "big"]]}, "games": {"g": "mass", "name": "Ігри і геймінг", "tag": "На хайпі", "why": "Релізи, новини індустрії, порівняння. До виходу GTA 6 лишилися лічені дні, і ніша зараз на піку.", "plus": ["Хайп навколо великих релізів", "Залітає навіть у малих акаунтів"], "minus": ["Після хайпу тиша", "Мало платоспроможних"], "money": "монетизація X + реклама ігор", "format": "«GTA 6 проти реального життя», швидкі новини релізів, порівняння графіки.", "acc": [["NikTek", 81700, "gaming news creator; post 15.4k likes"], ["GameRiot", 51800, "gaming YouTuber; GTA 6 posts 5.7k likes"], ["realradec", 32900, "Fortnite creator"], ["PigeonGoGaming", 2541, "small gaming opinions; GTA 6 post 10.9k likes"]], "big": [["RockstarGames", 23600000, "big"], ["GTAVI_Countdown", 530000, "GTA 6 countdown, news, memes (big)"], ["Pirat_Nation", 376200, "gaming news"], ["SynthPotato", 148400, "game reviewer (big)"]]}, "crime": {"g": "mass", "name": "Тру-крайм і загадки", "tag": "Сторітелінг", "why": "Детективні історії, нерозкриті справи, загадки. Перегляди є, але легко скотитись у вигадки.", "plus": ["Сильна утримуваність", "Довгі пости дочитують"], "minus": ["Легко скотитись у вигадки", "Рекламу продати важко"], "money": "монетизація X + реф-лінки", "format": "«Справа, яку не розкрили 40 років» у 8 абзацах з фото.", "acc": [["UnsolvedCaseHub", 22800, "Тру-крайм кейси; новий акк замість @TheUnsolvedHub"], ["TheSecretFilesX", 16600, "secrets, mysteries, UFOs (conspiracy-adjacent)"]], "big": [["CrimesReais", 2100000, "criminal cases (big)"], ["creepydotorg", 1700000, "creepy stories (big)"]]}, "luxury": {"g": "mass", "name": "Люкс і життя багатих", "tag": "Гроші + видовище", "why": "Машини, годинники, яхти, будинки мільярдерів, ціни на аукціонах. Звʼязка «розкіш + гроші» працює краще, ніж просто авто.", "plus": ["Віральні картинки", "Поєднується з фінансами"], "minus": ["Аудиторія дивиться, але купує мало", "Реклама слабша, ніж у фінансах"], "money": "монетизація X + реклама авто-, годинникових і тревел-сервісів", "format": "«Цей годинник коштує як будинок. Ось чому»; колекція мільярдера; історія легендарного авто.", "acc": [["gasolinaowl", 84100, "cars yikes"], ["Retromania4ever", 55100, "classic cars"], ["Rolexclocks", 53400, "Rolex watch club (fan acc)"], ["competitionreal", 44900, "cars and speed; AMG post 5.8k likes"], ["TheGentsGuild", 25500, "gentlemen stories, history, leisure; Paul Newman post 6.5k likes"], ["EngineRealm1", 8757, "best car content; Ferrari post 1k likes"], ["croesusfiles", 54, "brand-new acc \"old money stories\", post 876 likes"]], "big": [["INTERIORPORN1", 1800000, "luxury interiors, mansions (big)"]]}, "crypto": {"g": "no", "name": "Крипто, мемкоїни і ставки", "tag": "Для своїх", "why": "Мемкоїни, трейдинг, ставки на події. Сильна тусовка і знайомства, але зараз летить переважно у великих.", "plus": ["Активна аудиторія 24/7", "Знайомства в крипто-тусовці"], "minus": ["X ріже охоплення за crypto і bet", "Багато скаму", "Хітів у новачків майже немає"], "money": "реклама проєктів, реф-лінки бірж і платформ", "format": "PnL-скріни, колли, розбори позицій китів.", "acc": [["insentos", 65000, "memecoin trader"], ["ItsWalterEgo", 44600, "probabilistic trading"], ["xmayeth", 39100, "prediction markets trader"], ["bandosei", 26700, "sharing alpha"], ["iiamjeph", 10800, "hyperliquid trader"], ["LevanInSolana", 7851, "memecoin trencher, own token dev"]], "big": [["orangie", 440400, "memecoin trader/creator (big)"], ["randgroup", 357900, "trading & investing, RR2Capital"], ["traderpow", 215700, "memecoin trader"]]}, "clips": {"g": "no", "name": "Кліпінг", "tag": "Фікса за перегляди", "why": "Нарізки стрімів і подкастів за гроші від кліпінг-платформ. Стабільно, але без бренду.", "plus": ["Платять за обʼєм переглядів"], "minus": ["Підписників мало, бренду немає", "Частина спонсорів — казино"], "money": "кліпінгові платформи платять за перегляди", "format": "60-секундні нарізки стрімерів і подкастів.", "acc": [["ClipperViralHQ", 45300, "viral streamer moments"], ["carverfomo", 23800, "streams into 60s clips, VectorX Media"], ["Rekapzz", 10700, "streamer news"]], "big": []}, "animals": {"g": "no", "name": "Тварини і природа", "tag": "Віральні, але без грошей", "why": "Відео з тваринами і природою. Перегляди є, а підписок і грошей майже немає.", "plus": ["Легкі перегляди"], "minus": ["Підписок і грошей майже немає"], "money": "майже немає", "format": "Віральне відео без контексту.", "acc": [["naturelife_ok", 85300, "animals nature"], ["cuteeanimals0", 13500, "animals"]], "big": []}};
+const GROUPS = [["top","Основні ніші"],["money","Ніші з грошима і рекламою"],["uniq","Унікальний контент під монетизацію"],["mass","Масові, але гроші слабші"],["no","Обережно"]];
+const Q = [
+ {q:"Яка твоя головна мета в X?",o:[
+  ["Заробляти: монетизація і реклама","",{ai:3,build:2,fin:2,money:2,health:2,marketing:2,smart:2}],
+  ["Вплив і вага","щоб тебе читали тисячі",{politics:3,career:2,science:1,history:1,growth:1}],
+  ["Звʼязки","засновники, інвестори, деви, трейдери",{startup:3,growth:2,crypto:2,marketing:1,ai:1}],
+  ["Свій продукт або бізнес","",{build:3,nocode:3,startup:2,marketing:2,prod:1}],
+  ["Швидкі великі охоплення","",{fin:3,games:2,sport:2,robots:2,luxury:2,aimemes:1}],
+  ["Стабільна фікса без особистого бренду","",{clips:3,sport:1,games:1}]]},
+ {q:"Про що ти міг би читати годину без зупинки?",multi:2,o:[
+  ["AI-тули, промти, сетапи","",{ai:3,aimemes:1,design:1,nocode:1,prod:1}],
+  ["Гроші багатих, засновники, статки","",{fin:3,luxury:2,startup:1}],
+  ["Ринки, кванти, математика","",{smart:3,math:3,money:1}],
+  ["Особисті гроші: інвестиції, бюджет","",{money:3,realty:2,career:1}],
+  ["Ігри, сайти й продукти, зроблені з AI","",{build:3,nocode:2,design:1}],
+  ["Роботи, космос, наука","",{robots:3,science:3}],
+  ["Бізнес, маркетинг, ріст акаунтів","",{marketing:3,growth:3,startup:2}],
+  ["Новини, політика, економіка","",{politics:3,career:1}],
+  ["Здоровʼя, тіло, психологія","",{health:3,psych:3,prod:1}],
+  ["Історія, загадки, тру-крайм","",{history:3,crime:3}],
+  ["Спорт, ігри, машини","",{sport:3,games:3,luxury:2}],
+  ["Крипта, мемкоїни, ставки","",{crypto:3}]]},
+ {q:"Як у тебе з Claude або ChatGPT?",o:[
+  ["Ще не пробував","",{fin:1,sport:1,games:1,crime:1,clips:2,luxury:1}],
+  ["Прошу тексти й ідеї","",{fin:1,psych:1,history:1,politics:1,health:1,career:1,money:1}],
+  ["Користуюсь щодня","",{ai:2,prod:2,smart:1,marketing:1,growth:1,design:1}],
+  ["Збираю з ним сайти, ботів, ігри","",{build:3,nocode:2,ai:1,smart:1,robots:1}]]},
+ {q:"Скільки часу на день готовий давати?",o:[
+  ["До 30 хвилин","",{clips:2,aimemes:1,luxury:1,sport:1}],
+  ["1–2 години","",{fin:1,ai:1,psych:1,health:1,money:1,science:1}],
+  ["3 години і більше","",{build:2,politics:2,smart:1,growth:1,ai:1}]]},
+ {q:"Як з англійською?",o:[
+  ["Слабка, все через перекладач","",{fin:1,luxury:2,sport:1,games:1,clips:2,aimemes:1}],
+  ["Читаю нормально","",{ai:1,health:1,psych:1,science:1,history:1,money:1,career:1}],
+  ["Вільно, розбираю складне","",{smart:2,math:2,politics:2,marketing:1,startup:1}]]},
+ {q:"Що тобі ближче робити?",o:[
+  ["Розповідати історії","",{fin:2,history:2,crime:2,luxury:1,startup:1}],
+  ["Ділитись корисним","",{ai:2,prod:2,money:2,health:1,marketing:1}],
+  ["Робити щось руками і показувати","",{build:3,nocode:2,design:2,growth:1}],
+  ["Пояснювати складне просто","",{smart:2,science:2,math:2,robots:1,career:1}],
+  ["Коментувати новини","",{politics:2,games:2,sport:2,career:2,robots:1,crypto:1}]]},
+ {q:"Пост набрав 200к переглядів. Що робиш далі?",o:[
+  ["Повторюю формат, поки летить","",{fin:2,luxury:1,sport:1,aimemes:1,psych:1}],
+  ["Шукаю свіжу новину, щоб бути першим","",{ai:2,robots:2,games:1,politics:1,career:1,crypto:1}],
+  ["Роблю наступну штуку ще краще","",{build:2,design:1,nocode:1,science:1}],
+  ["Розбираю, чому залетіло, і пишу про це","",{growth:3,marketing:2}],
+  ["Нарізаю ще 10 схожих кліпів","",{clips:3,sport:1}]]},
+ {q:"Наскільки ти терплячий?",o:[
+  ["Хочу результат за тиждень","",{fin:2,clips:2,aimemes:1,sport:1}],
+  ["Готовий 1–2 місяці","",{ai:1,health:1,psych:1,money:1,games:1,robots:1}],
+  ["Граю вдовгу, рік — це нормально","",{build:1,smart:2,politics:1,history:1,math:1,startup:1,marketing:1}]]}
+];
+let i=0, ans=Q.map(()=>[]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fnum=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,"")+"M":n>=1e3?(n/1e3).toFixed(n>=1e5?0:1).replace(/\.0$/,"")+"k":String(n);
+const reduceMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function show(view){
+  ["intro","quiz","result","catalogView"].forEach(v=>$(v).hidden=v!==view);
+  $("navTest").setAttribute("aria-current",view==="quiz"||view==="intro"||view==="result");
+  $("navCat").setAttribute("aria-current",view==="catalogView");
+  window.scrollTo({top:0,behavior:"auto"});
+}
+
+/* тест */
+function renderProgress(){ $("bar").style.width=((i+1)/Q.length*100)+"%"; }
+function renderQ(){
+  const q=Q[i]; renderProgress(); $("opts").className="opts"+(q.multi?" two":"");
+  $("qnum").textContent=`Питання ${i+1} з ${Q.length}`;
+  $("qtitle").textContent=q.q;
+  $("qhint").textContent=q.multi?`Обери ${q.multi}. Обрано ${ans[i].length} з ${q.multi}.`:"";
+  $("opts").innerHTML=q.o.map((o,k)=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${ans[i].includes(k)}"><span>${esc(o[0])}${o[1]?`<small>${esc(o[1])}</small>`:""}</span></button>`).join("");
+  $("backBtn").disabled=i===0;
+  $("nextBtn").textContent=i===Q.length-1?"Мій результат":"Далі";
+  $("nextBtn").disabled=q.multi?ans[i].length!==q.multi:ans[i].length===0;
+}
+let busy=false;
+function syncState(){
+  const q=Q[i];
+  document.querySelectorAll("#opts .opt").forEach(b=>b.setAttribute("aria-pressed",ans[i].includes(+b.dataset.k)));
+  $("qhint").textContent=q.multi?`Обери ${q.multi}. Обрано ${ans[i].length} з ${q.multi}.`:"";
+  $("nextBtn").disabled=q.multi?ans[i].length!==q.multi:ans[i].length===0;
+}
+function keepInView(){
+  const top=$("quiz").getBoundingClientRect().top;
+  if(top<0) scrollTo({top:scrollY+top,behavior:reduceMotion()?"auto":"smooth"});
+}
+function goTo(n,dir){
+  if(busy||n<0||n>=Q.length) return;
+  const el=$("qinner");
+  if(reduceMotion()||!el.animate){ i=n; renderQ(); keepInView(); return; }
+  busy=true;
+  const dx=dir>0?-24:24;
+  el.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateX(${dx}px)`}],{duration:180,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).finished.then(()=>{
+    i=n; renderQ(); keepInView();
+    const a=el.animate([{opacity:0,transform:`translateX(${-dx}px)`},{opacity:1,transform:"none"}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"});
+    a.finished.then(()=>{a.cancel();busy=false;});
+  });
+}
+let advanceTimer=null;
+$("opts").addEventListener("click",e=>{
+  const b=e.target.closest(".opt"); if(!b||busy) return;
+  const k=+b.dataset.k, q=Q[i];
+  if(q.multi){
+    if(ans[i].includes(k)) ans[i]=ans[i].filter(x=>x!==k);
+    else if(ans[i].length<q.multi) ans[i].push(k);
+    else {ans[i].shift(); ans[i].push(k);}
+    syncState();
+  } else {
+    ans[i]=[k]; syncState();
+    clearTimeout(advanceTimer);
+    if(i<Q.length-1) advanceTimer=setTimeout(()=>goTo(i+1,1),450);
+  }
+});
+$("backBtn").onclick=()=>{clearTimeout(advanceTimer);goTo(i-1,-1);};
+$("nextBtn").onclick=()=>{ clearTimeout(advanceTimer); if(i<Q.length-1) goTo(i+1,1); else if(!busy) finishQuiz(); };
+function finishQuiz(){
+  const el=$("quiz");
+  if(reduceMotion()||!el.animate){ showResult(); return; }
+  busy=true;
+  el.animate([{opacity:1},{opacity:0,transform:"translateY(-8px)"}],{duration:200,easing:"ease-in",fill:"forwards"}).finished.then(()=>{ showResult(); busy=false; el.getAnimations().forEach(x=>x.cancel()); });
+}
+function scores(){
+  const s={}; Object.keys(N).forEach(k=>s[k]=0);
+  ans.forEach((a,qi)=>a.forEach(k=>Object.entries(Q[qi].o[k][2]).forEach(([n,v])=>s[n]+=v)));
+  return Object.entries(s).filter(([k])=>k!=="animals").sort((a,b)=>b[1]-a[1]);
+}
+
+/* блоки */
+function accCard(a,big){
+  return `<a class="acc${big?" big":""}" href="https://x.com/${encodeURIComponent(a[0])}" target="_blank" rel="noopener"><b>@${esc(a[0])}</b><i>${fnum(a[1])} підписників</i>${a[2]?`<span>${esc(a[2])}</span>`:""}</a>`;
+}
+function accBlock(k,limit){
+  const t=N[k]; const acc=limit?t.acc.slice(0,limit):t.acc;
+  let h="";
+  if(acc.length) h+=`<div class="accs">${acc.map(a=>accCard(a)).join("")}</div>`;
+  if(!limit && t.big.length) h+=`<p class="acclabel">Великі орієнтири</p><div class="accs">${t.big.map(a=>accCard(a,true)).join("")}</div>`;
+  return h;
+}
+function fold(title,sub,body,meta,cls){
+  return `<div class="fold${cls?" "+cls:""}"><button type="button" class="fold-open" aria-expanded="false"><span class="fold-t"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:""}</span>${meta?`<span class="fold-meta">${esc(meta)}</span>`:""}<span class="chev" aria-hidden="true"></span></button><div class="fold-body"><div class="fold-inner"><div class="fold-pad">${body}</div></div></div></div>`;
+}
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+" "+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c);};
+function nicheBody(k,noWhy){
+  const t=N[k], n=t.acc.length+t.big.length;
+  return `${noWhy?"":`<p class="why">${esc(t.why)}</p>`}<div class="list">
+  ${fold("Плюси і мінуси",`${t.plus.length} плюси · ${t.minus.length} мінуси`,`<div class="pm"><div><p class="h">Плюси</p><ul class="pts plus">${t.plus.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><p class="h">Мінуси</p><ul class="pts minus">${t.minus.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`)}
+  ${fold("Як заробляють","",`<p class="txt">${esc(t.money)}</p>`)}
+  ${fold("Що летить зараз","",`<p class="txt">${esc(t.format)}</p>`)}
+  ${n?fold("Акаунти для прикладу",plural(n,"акаунт","акаунти","акаунтів"),`<p class="hint">Підпишись і дивись, як вони роблять</p>${accBlock(k)}`):""}
+  </div>`;
+}
+function catalog(){
+  return GROUPS.map(([g,title])=>{
+    const ks=Object.keys(N).filter(k=>N[k].g===g);
+    return `<div class="group g-${g}"><p class="group-title">${title}</p><div class="list">${ks.map(k=>fold(N[k].name,N[k].tag,nicheBody(k),`${N[k].acc.length+N[k].big.length} акк.`,"niche")).join("")}</div></div>`;
+  }).join("");
+}
+function promptFor(k){
+  const t=N[k];
+  return `Я запускаю англомовний акаунт в X у ніші «${t.name}». Пишу українською, пости роблю англійською.
+
+1. Знайди 10 акаунтів у цій ніші з 2–50 тис. підписників, які помітно виросли за останні 3 місяці. Для кожного: що постять і чому це працює.
+2. Розбери 5 форматів постів, які зараз набирають найбільше в цій ніші: структура, перший рядок, довжина, що на картинці чи відео.
+3. Дай 10 ідей перших постів англійською з готовими хуками під мій старт.
+4. Скажи, чого уникати, щоб X не різав охоплення.
+
+Для довідки, акаунти, на які я вже дивлюсь: ${t.acc.slice(0,5).map(a=>"@"+a[0]).join(", ")}.`;
+}
+function planFold(){
+  return fold("Прогрів акаунта","5 днів, по кроках",`<ol class="steps"><li><span>Оформлення: нік, аватар, банер і біо під нішу. Привʼяжи номер і ввімкни двофакторку.</span></li><li><span>10–20 хвилин гортаєш стрічку й затримуєшся на постах своєї ніші. 2–3 підписки, 2–3 лайки, 2–3 коментарі.</span></li><li><span>Те саме, але лайкаєш тільки те, що справді подобається. Алгоритм вчиться на тобі.</span></li><li><span>Пишеш один змістовний коментар під постом великого акаунта з ніші. Відповіді на нього дають перших підписників.</span></li><li><span>Добираєш 10–20 підписників, підписників має бути більше, ніж підписок. Виходиш з першим постом і першу годину сидиш онлайн та відповідаєш.</span></li></ol>
+    <div class="warn"><p class="h">Куди не раджу новачкам</p><p class="muted">Крипта, мемкоїни і ставки: X ріже охоплення за ці слова, а хіти забирають великі. Тварини й меми без змісту: перегляди є, підписок і грошей майже немає.</p></div>`);
+}
+function showResult(){
+  const s=scores(), max=s[0][1]||1, top=s[0][0], alts=[s[1][0],s[2][0]];
+  const pct=k=>Math.round((s.find(x=>x[0]===k)[1]/max)*100);
+  const t=N[top];
+  $("result").innerHTML=`<section class="block">
+    <p class="label">Твоя ніша · ${esc(t.tag)}</p>
+    <h2 class="niche-title">${esc(t.name)}</h2>
+    ${t.g==="no"?`<p class="caution">Це ніша з групи «Обережно». Подивись також запасні нижче.</p>`:""}
+    ${nicheBody(top)}
+  </section>
+  <section class="block">
+    <h2 class="secttitle">Ще дві ніші, які тобі підходять</h2>
+    ${alts.map(k=>`<div class="alt"><p class="label">${pct(k)}% збігу</p><h3>${esc(N[k].name)}</h3><p class="muted">${esc(N[k].why)}</p><div class="list">${fold("Детальніше про нішу","",`<p class="label">${esc(N[k].tag)}</p>${nicheBody(k,true)}`)}</div></div>`).join("")}
+  </section>
+  <section class="block"><div class="list big">
+    ${fold("Усі ніші X","28 ніш з акаунтами",`<p class="muted">Тест підказує, а вибір за тобою. Відкрий будь-яку нішу: плюси, мінуси, гроші й акаунти.</p>${catalog()}`)}
+    ${planFold()}
+    ${fold("Промт для Claude","скопіюй і встав у Claude",`<div class="pbox"><p class="muted">Скопіюй і встав у Claude. Він знайде свіжі акаунти й формати, що летять саме зараз.</p><div class="prompt">${esc(promptFor(top))}</div><div class="row"><button class="btn primary sm copy-btn" type="button">Скопіювати промт</button><span class="toast" aria-live="polite"></span></div></div>`)}
+  </div></section>
+  <div class="again"><button class="btn sec" type="button" id="againBtn">Пройти ще раз</button></div>`;
+  $("againBtn").onclick=startQuiz;
+  show("result");
+}
+function startQuiz(){ i=0; ans=Q.map(()=>[]); renderQ(); show("quiz"); }
+function showCatalog(){
+  $("catalogView").innerHTML=`<div class="cat-head"><p class="eyebrow">Каталог</p><h2 class="page-title">Усі 28 ніш X</h2><p class="muted">Відкрий нішу: про що вона, як заробляють, що летить зараз і живі акаунти для прикладу.</p></div>${catalog()}<div class="list big plan-list">${planFold()}</div><div class="again"><button class="btn primary" type="button" id="catStart">Пройти тест</button></div>`;
+  $("catStart").onclick=startQuiz; show("catalogView");
+}
+
+/* розкриття: відкрив одне, сусіднє закрилось, екран не стрибає */
+function setOpen(f,open,instant){
+  if(instant) f.classList.add("instant");
+  f.classList.toggle("open",open);
+  f.querySelector(":scope>.fold-open").setAttribute("aria-expanded",open);
+  if(instant){ void f.offsetHeight; requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove("instant"))); }
+}
+function toggleFold(f){
+  const open=!f.classList.contains("open");
+  const head=f.querySelector(":scope>.fold-open");
+  if(open){
+    const before=head.getBoundingClientRect().top;
+    [...f.parentElement.children].forEach(s=>{
+      if(s!==f && s.classList.contains("open")){
+        s.querySelectorAll(".fold.open").forEach(x=>setOpen(x,false,true));
+        setOpen(s,false,true);
+      }
+    });
+    const after=head.getBoundingClientRect().top;
+    if(Math.abs(after-before)>1) window.scrollBy(0,after-before);
+  } else {
+    f.querySelectorAll(".fold.open").forEach(x=>setOpen(x,false,true));
+  }
+  setOpen(f,open,false);
+}
+document.addEventListener("click",async e=>{
+  const fo=e.target.closest(".fold-open");
+  if(fo){ toggleFold(fo.parentElement); return; }
+  const cb=e.target.closest(".copy-btn");
+  if(cb){ const box=cb.closest(".pbox"), pr=box.querySelector(".prompt"), toast=box.querySelector(".toast");
+    try{await navigator.clipboard.writeText(pr.textContent);toast.textContent="Скопійовано";}
+    catch(err){const r=document.createRange();r.selectNodeContents(pr);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast.textContent="Текст виділено, скопіюй вручну";} }
+});
+$("startBtn").onclick=startQuiz;
+$("navTest").onclick=startQuiz;
+$("catBtn").onclick=showCatalog;
+$("navCat").onclick=showCatalog;
+$("brandBtn").onclick=()=>show("intro");
+$("accCount").textContent=Object.values(N).reduce((s,t)=>s+t.acc.length+t.big.length,0);
+</script>
+</body>
+</html>
