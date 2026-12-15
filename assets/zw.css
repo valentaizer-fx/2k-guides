@@ -249,7 +249,7 @@ h3{font-size:18px;font-weight:650;letter-spacing:-.02em;line-height:1.3}
 .eq .res b{font-size:clamp(28px,7vw,40px)}
 .up{color:var(--green)}.down{color:var(--red)}
 
-/* кроки зі скрінами (промка) */
+/* кроки зі скрінами */
 .flow{display:grid;gap:10px;margin-top:10px}
 .fstep{padding:10px;border-radius:var(--r);background:var(--c1);border:1px solid var(--line)}
 .fstep .card-h{padding:6px 8px 12px;border:0;color:var(--y2)}
